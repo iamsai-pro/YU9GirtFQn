@@ -1,0 +1,156 @@
+
+body {
+  background-color: #000;
+  color: #0f0;
+  font-family: 'Consolas', 'Monaco', 'Andale Mono', 'Ubuntu Mono', monospace;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.terminal-window {
+  width: 90%;
+  max-width: 800px;
+  height: 80vh;
+  max-height: 600px;
+  background-color: #000;
+  border: 1px solid #0f0;
+  box-shadow: 0 0 15px #0f0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.terminal-header {
+  background-color: #222;
+  color: #ddd;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #0f0;
+}
+
+.terminal-buttons {
+  display: flex;
+  margin-right: 10px;
+}
+
+.terminal-buttons span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: 5px;
+  display: inline-block;
+}
+
+.close-button {
+  background-color: #ff5f56;
+}
+
+.minimize-button {
+  background-color: #ffbd2e;
+}
+
+.maximize-button {
+  background-color: #27c93f;
+}
+
+.terminal-title {
+  flex-grow: 1;
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+
+.terminal-body {
+  flex-grow: 1;
+  padding: 10px;
+  overflow-y: auto;
+  position: relative;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.terminal-output p {
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+.terminal-output b {
+  color: #0ff;
+}
+
+.terminal-input-area {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  position: sticky;
+  bottom: 10px;
+  background-color: #000;
+  padding-bottom: 10px;
+}
+
+.prompt {
+  color: #0ff;
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.command-input {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  color: #0f0;
+  font-family: inherit;
+  font-size: 1em;
+  outline: none;
+}
+
+.cursor {
+  color: #0f0;
+  animation: blink 0.75s step-end infinite;
+  margin-left: 5px;
+}
+
+@keyframes blink {
+  from, to {
+    visibility: hidden;
+  }
+  50% {
+    visibility: visible;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .terminal-window {
+    width: 100%;
+    height: 100vh;
+    max-height: none;
+    border-radius: 0;
+    border: none;
+  }
+  .terminal-header {
+    padding: 8px 10px;
+  }
+  .terminal-title {
+    font-size: 0.8em;
+  }
+  .terminal-body {
+    padding: 8px;
+  }
+  .terminal-input-area {
+    margin-top: 8px;
+    bottom: 8px;
+  }
+  .prompt {
+    font-size: 0.9em;
+  }
+  .command-input {
+    font-size: 0.9em;
+  }
+}
