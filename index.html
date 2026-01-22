@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Terminal Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- TERMINAL WINDOW -->
+  <div class="terminal-window">
+    <div class="terminal-header">
+      <div class="terminal-buttons">
+        <span class="close-button"></span>
+        <span class="minimize-button"></span>
+        <span class="maximize-button"></span>
+      </div>
+      <div class="terminal-title">kapuluru_athish@portfolio:~$</div>
+    </div>
+    <div class="terminal-body">
+      <div id="output" class="terminal-output">
+        <p>Welcome to Athish's terminal portfolio.</p>
+        <p>Type 'help' for a list of available commands.</p>
+      </div>
+      <div class="terminal-input-area">
+        <span class="prompt">user@portfolio:~$</span>
+        <input type="text" id="commandInput" class="command-input" autofocus>
+        <span class="cursor">_</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const outputDiv = document.getElementById('output');
+    const commandInput = document.getElementById('commandInput');
+    const cursor = document.querySelector('.cursor');
+    const promptSpan = document.querySelector('.prompt');
+
+    const resumeData = {
+      name: "Athish Kapuluru",
+      title: "Computer Science and Engineering student",
+      summary: "Detail-oriented Computer Science and Engineering student with strong organizational skills and a passion for learning. Skilled in managing multiple projects accurately while staying curious and committed to solving real-world problems.",
+      education: [
+        { degree: "BE Computer Science and Engineering", institution: "R.M.D Engineering College", details: "CGPA: 7.19 (2022 – 2026)" },
+        { degree: "Class 12th", institution: "Narayana Junior College, Nellore", details: "88.1% (2022)" },
+        { degree: "Class 10th", institution: "Vowel Techlan School, Nellore District", details: "96.67% (2020)" }
+      ],
+      internships: [
+        { title: "Core Java Developer Intern", company: "LevelUp Cloud Solutions" }
+      ],
+      projects: [
+        { name: "PII Masking", description: "Built a system for detecting and masking personally identifiable information (PII) in datasets to ensure data privacy and compliance." },
+        { name: "Steganography Encoder -Decoder", description: "Developed a Python-based tool to hide messages within images using encryption techniques. Implemented encoding/decoding algorithms for secure data transmission." },
+        { name: "To-Do Application", description: "Designed a productivity app to manage daily tasks with features like create, update, prioritize, and track. Enhanced task organization and time management." }
+      ],
+      skills: {
+        languages: ["Java", "Python (Basics)", "SQL", "HTML"],
+        tools: ["VS Code"],
+        strengths: ["Problem Solving", "Adaptability", "Team Collaboration"]
+      },
+      certifications: [
+        "Ethical Hacking Essentials – EC-Council",
+        "AI Foundations – Oracle",
+        "Python Foundation – Infosys Springboard",
+        "Java Foundation – Infosys Springboard"
+      ],
+      contact: {
+        email: "athishathish51@gmail.com",
+        phone: "+91 7989084939",
+        github: "github.com/ATHISH444",
+        linkedin: "linkedin.com/in/athish -k-363b39285"
+      },
+      interests: ["Ethical Hacking"],
+      languages: ["English", "Telugu", "Hindi (Basics)"]
+    };
+
+    const commands = {
+      'help': () => {
+        displayOutput('Available commands:');
+        displayOutput('&nbsp;&nbsp;&nbsp;&nbsp;whoami - Display name and title');
+        displayOutput('&nbsp;&nbsp;&nbsp;&nbsp;about - Display professional summary');
+        displayOutput('&nbsp;&nbsp;&nbsp;&nbsp;education - Display educational background');
+        displayOutput('&nbsp;&nbsp;&nbsp;&nbsp;experience - Display internships');
+        displayOutput('&nbsp;&nbsp;&nbsp;&nbsp;projects - Display personal projects');
+        displayOutput('&nbsp;&nbsp;&nbsp;&nbsp;skills - Display technical skills');
+        displayOutput('&nbsp;&nbsp;&nbsp;&nbsp;certifications - Display certifications');
+        displayOutput('&nbsp;&nbsp;&nbsp;&nbsp;contact - Display contact information');
+        displayOutput('&nbsp;&nbsp;&nbsp;&nbsp;interests - Display areas of interest');
+        displayOutput('&nbsp;&nbsp;&nbsp;&nbsp;languages - Display spoken languages');
+        displayOutput('&nbsp;&nbsp;&nbsp;&nbsp;clear - Clear the terminal');
+      },
+      'whoami': () => {
+        displayOutput(`${resumeData.name}`);
+        displayOutput(`&nbsp;&nbsp;&nbsp;&nbsp;${resumeData.title}`);
+      },
+      'about': () => {
+        displayOutput(resumeData.summary);
+      },
+      'education': () => {
+        resumeData.education.forEach(edu => {
+          displayOutput(`<b>${edu.degree}</b> at ${edu.institution}`);
+          displayOutput(`&nbsp;&nbsp;&nbsp;&nbsp;${edu.details}`);
+        });
+      },
+      'experience': () => {
+        if (resumeData.internships && resumeData.internships.length > 0) {
+          resumeData.internships.forEach(exp => {
+            displayOutput(`<b>${exp.title}</b> at ${exp.company}`);
+          });
+        } else {
+          displayOutput('No internship experience listed.');
+        }
+      },
+      'projects': () => {
+        if (resumeData.projects && resumeData.projects.length > 0) {
+          resumeData.projects.forEach(project => {
+            displayOutput(`<b>${project.name}</b>`);
+            displayOutput(`&nbsp;&nbsp;&nbsp;&nbsp;${project.description}`);
+          });
+        } else {
+          displayOutput('No projects listed.');
+        }
+      },
+      'skills': () => {
+        displayOutput('Languages:');
+        displayOutput(`&nbsp;&nbsp;&nbsp;&nbsp;${resumeData.skills.languages.join(', ')}`);
+        displayOutput('Tools:');
+        displayOutput(`&nbsp;&nbsp;&nbsp;&nbsp;${resumeData.skills.tools.join(', ')}`);
+        displayOutput('Strengths:');
+        displayOutput(`&nbsp;&nbsp;&nbsp;&nbsp;${resumeData.skills.strengths.join(', ')}`);
+      },
+      'certifications': () => {
+        if (resumeData.certifications && resumeData.certifications.length > 0) {
+          resumeData.certifications.forEach(cert => {
+            displayOutput(cert);
+          });
+        } else {
+          displayOutput('No certifications listed.');
+        }
+      },
+      'contact': () => {
+        displayOutput(`Email: ${resumeData.contact.email}`);
+        displayOutput(`Phone: ${resumeData.contact.phone}`);
+        displayOutput(`GitHub: <a href="https://${resumeData.contact.github}" target="_blank">${resumeData.contact.github}</a>`);
+        displayOutput(`LinkedIn: <a href="https://${resumeData.contact.linkedin}" target="_blank">${resumeData.contact.linkedin}</a>`);
+      },
+      'interests': () => {
+        if (resumeData.interests && resumeData.interests.length > 0) {
+          displayOutput(resumeData.interests.join(', '));
+        } else {
+          displayOutput('No specific interests listed.');
+        }
+      },
+      'languages': () => {
+        if (resumeData.languages && resumeData.languages.length > 0) {
+          displayOutput(resumeData.languages.join(', '));
+        } else {
+          displayOutput('No language information available.');
+        }
+      },
+      'clear': () => {
+        outputDiv.innerHTML = '';
+      }
+    };
+
+    function displayOutput(text) {
+      const p = document.createElement('p');
+      p.innerHTML = text;
+      outputDiv.appendChild(p);
+      outputDiv.scrollTop = outputDiv.scrollHeight;
+    }
+
+    function handleCommand(command) {
+      const trimmedCommand = command.trim().toLowerCase();
+      if (commands[trimmedCommand]) {
+        commands[trimmedCommand]();
+      } else if (trimmedCommand === '') {
+        // Do nothing for empty command
+      }
+      else {
+        displayOutput(`Command not found: ${command}`);
+      }
+    }
+
+    commandInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const command = commandInput.value;
+        displayOutput(`<span class="prompt">${promptSpan.textContent}</span> ${command}`);
+        handleCommand(command);
+        commandInput.value = '';
+        e.preventDefault();
+      }
+    });
+
+    // Blinking cursor effect
+    setInterval(() => {
+      cursor.style.visibility = (cursor.style.visibility === 'hidden' ? '' : 'hidden');
+    }, 500);
+
+    // Simulate initial welcome message
+    setTimeout(() => {
+      handleCommand('help');
+    }, 500);
+
+  </script>
+
+</body>
+</html>
